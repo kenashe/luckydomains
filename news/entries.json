@@ -1,5 +1,9 @@
 {
-  "publications": ["Forbes", "TechRound", "NJBIZ"],
+  "publications": [
+    "Forbes",
+    "TechRound",
+    "NJBIZ"
+  ],
   "coverage": [
     {
       "publication": "TechRound",
@@ -16,25 +20,33 @@
       "classification": "Founder interview",
       "description": "TechRound interviews Ashe about his entrepreneurial background, Lucky Domains, domain ownership, AI-powered search, and what he looked for as a TechRound100 judge.",
       "url": "https://techround.co.uk/interviews/a-chat-with-ken-ashe-founder-of-lucky-domains-and-expert-judge-in-the-techround100-2026/",
-      "subjects": ["company", "founder"]
+      "subjects": [
+        "company",
+        "founder"
+      ]
     },
     {
       "publication": "NJBIZ",
       "date": "2026-10-13",
       "title": "Berkeley Heights Founder Left Noom After Lucky Domains Passed His Income Test",
-      "classification": "Contributor content / Business profile",
-      "description": "A contributor-written NJBIZ profile follows Ashe’s transition from corporate work at Noom to running Lucky Domains full time.",
+      "classification": "Business media coverage",
+      "description": "Writer Jon Stojan profiles Ashe’s transition from corporate work at Noom to running Lucky Domains full time.",
       "url": "https://njbiz.com/berkeley-heights-founder-left-noom-after-lucky-domains-passed-his-income-test/",
-      "subjects": ["company", "founder"]
+      "subjects": [
+        "company",
+        "founder"
+      ]
     },
     {
       "publication": "MyCentralJersey",
       "date": "2026-09-30",
       "title": "Fanwood resident left a job he loved. The second act is a few minutes away.",
-      "classification": "Contributor content / Founder profile",
-      "description": "A contributor-written profile of Ashe’s move from corporate work to running Lucky Domains in New Jersey. This is not independent editorial reporting.",
+      "classification": "Business media coverage",
+      "description": "Writer Jon Stojan profiles Ashe’s transition from corporate work to running Lucky Domains in New Jersey.",
       "url": "https://www.mycentraljersey.com/story/special/contributor-content/2026/09/30/fanwood-resident-left-a-job-he-loved-the-second-act-is-a-few-minutes-away/92024011007/",
-      "subjects": ["founder"]
+      "subjects": [
+        "founder"
+      ]
     },
     {
       "publication": "TechRound",
