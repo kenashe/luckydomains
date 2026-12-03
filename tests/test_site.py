@@ -57,6 +57,10 @@ PAGES = {
     "news/website-relaunch/index.html": DOMAIN + "/news/website-relaunch/",
     "founder/ken-ashe/index.html": DOMAIN + "/founder/ken-ashe/",
 }
+# Press releases are static directory pages and must all remain indexable.
+RELEASES = sorted(d for d in os.listdir(os.path.join(ROOT, "news"))
+                  if os.path.isfile(os.path.join(ROOT, "news", d, "index.html")))
+PAGES.update({f"news/{slug}/index.html": f"{DOMAIN}/news/{slug}/" for slug in RELEASES})
 # Legacy .html URLs kept as noindex stubs that point at the directory canonical (DECISIONS D11).
 STUBS = {
     "services.html": "/services/",
@@ -485,6 +489,36 @@ for page in PAGES:
         continue
     check(not re.search(r"\banonymous(ly)?\b", read(page), re.I),
           "use confidential, not anonymous: anonymity is not promised in all circumstances", page)
+
+# ---------------------------------------------------------------------------
+print("18. Newsroom entries, entity credits and media downloads")
+news_sync = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "newsroom.py"), "--check"],
+                           capture_output=True, text=True)
+check(news_sync.returncode == 0, "newsroom generated blocks are stale", news_sync.stdout + news_sync.stderr)
+newsroom = read("news/index.html")
+heading_ids = re.findall(r'<h2 id="([^"]+)">', newsroom.split("</main>")[0])
+check(heading_ids == ["selected-publications", "coverage", "thought-leadership", "company-news",
+                      "media-resources", "expert-commentary"], "newsroom section order changed", str(heading_ids))
+for group in ("coverage", "thoughtLeadership", "releases"):
+    section = newsroom.split(f"<!-- newsroom:{group}:start -->")[1].split(f"<!-- newsroom:{group}:end -->")[0]
+    dates = re.findall(r'<time datetime="([^"]+)"', section)
+    check(dates == sorted(dates, reverse=True), "newsroom group not sorted newest first", group)
+data = json.loads(read("news/entries.json"))
+check({entry["url"] for entry in data["releases"]} == {f"/news/{slug}/" for slug in RELEASES},
+      "every press release must appear on the newsroom index")
+for entry in data["releases"]:
+    body = read(entry["url"].strip("/") + "/index.html")
+    graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', body, re.S)[1])["@graph"]
+    article = next(node for node in graph if node["@type"] == "NewsArticle")
+    check(article["headline"] == entry["title"] and article["datePublished"] == entry["date"],
+          "release metadata disagrees with newsroom entry", entry["url"])
+    check(article["publisher"]["@id"] == ORG_ID and article["author"]["@id"] == "https://kenashe.ai/#ken-ashe",
+          "release must use the canonical publisher and author IDs", entry["url"])
+for target in re.findall(r'<a href="(/assets/[^"]+)" download>', newsroom):
+    check(exists(target.lstrip("/")), "media download does not exist", target)
+check(len(re.findall(r'<a href="/assets/[^"]+" download>', newsroom)) >= 4, "missing media downloads")
+for page in ("index.html", "about/index.html", "founder/ken-ashe/index.html"):
+    check('href="/news/"' in read(page).split("</main>")[0], "missing contextual newsroom link", page)
 
 # ---------------------------------------------------------------------------
 print("\n" + "=" * 62)

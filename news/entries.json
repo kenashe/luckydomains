@@ -1,0 +1,115 @@
+{
+  "publications": [
+    "Forbes",
+    "TechRound",
+    "NJBIZ"
+  ],
+  "coverage": [
+    {
+      "publication": "TechRound",
+      "date": "2026-12-01",
+      "title": "Announced! The Winners Of The 2026 TechRound100 Are…",
+      "classification": "Industry recognition / Expert judging",
+      "description": "Lucky Domains founder Ken Ashe served as an expert judge for the 2026 TechRound100, evaluating entries and sharing his judging criteria for TechRound’s annual startup list. The recognition was for the winning companies, not Lucky Domains.",
+      "url": "https://techround.co.uk/techround-100/announced-the-winners-of-the-2026-techround100-are/"
+    },
+    {
+      "publication": "TechRound",
+      "date": "2026-11-11",
+      "title": "A Chat With Ken Ashe, Founder Of Lucky Domains And Expert Judge In The TechRound100 2026",
+      "classification": "Founder interview",
+      "description": "TechRound interviews Ashe about his entrepreneurial background, Lucky Domains, domain ownership, AI-powered search, and what he looked for as a TechRound100 judge.",
+      "url": "https://techround.co.uk/interviews/a-chat-with-ken-ashe-founder-of-lucky-domains-and-expert-judge-in-the-techround100-2026/",
+      "subjects": [
+        "company",
+        "founder"
+      ]
+    },
+    {
+      "publication": "NJBIZ",
+      "date": "2026-10-13",
+      "title": "Berkeley Heights Founder Left Noom After Lucky Domains Passed His Income Test",
+      "classification": "Business media coverage",
+      "description": "NJBIZ profiles Ashe’s transition from corporate work at Noom to running Lucky Domains full time.",
+      "url": "https://njbiz.com/berkeley-heights-founder-left-noom-after-lucky-domains-passed-his-income-test/",
+      "subjects": [
+        "company",
+        "founder"
+      ]
+    },
+    {
+      "publication": "MyCentralJersey",
+      "date": "2026-09-30",
+      "title": "Fanwood resident left a job he loved. The second act is a few minutes away.",
+      "classification": "Business media coverage",
+      "description": "A profile of Ashe’s move from corporate work to running Lucky Domains in New Jersey.",
+      "url": "https://www.mycentraljersey.com/story/special/contributor-content/2026/09/30/fanwood-resident-left-a-job-he-loved-the-second-act-is-a-few-minutes-away/92024011007/",
+      "subjects": [
+        "founder"
+      ]
+    },
+    {
+      "publication": "TechRound",
+      "date": "2026-09-30",
+      "title": "Do Domain Names Still Matter In An Age Of AI-First Internet?",
+      "classification": "Expert commentary",
+      "description": "Ashe explains why a domain remains a consistent, owned point of reference for a business as people discover brands through social platforms and AI-powered search.",
+      "url": "https://techround.co.uk/artificial-intelligence/do-domain-names-still-matter-in-an-age-of-ai-first-internet/"
+    }
+  ],
+  "thoughtLeadership": [
+    {
+      "publication": "Forbes Business Council",
+      "publisher": "Forbes",
+      "date": "2026-11-30",
+      "title": "Why Your Business Still Needs A Domain It Controls",
+      "classification": "Bylined article",
+      "description": "Ashe explains how owning a domain and controlling a website give businesses a dependable online home as social platforms and AI change how customers find and evaluate them.",
+      "url": "https://www.forbes.com/councils/forbesbusinesscouncil/2026/11/30/why-your-business-still-needs-a-domain-it-controls/",
+      "credit": "author",
+      "featured": true
+    },
+    {
+      "publication": "Forbes Business Council",
+      "publisher": "Forbes",
+      "date": "2026-11-19",
+      "title": "16 Ways To Reduce Customer Identity Risks From Data Breaches",
+      "classification": "Expert panel contribution",
+      "description": "Ashe recommends outsourcing sensitive payment processing so a business collects and retains less customer payment information.",
+      "url": "https://www.forbes.com/councils/forbesbusinesscouncil/2026/11/19/16-ways-to-reduce-customer-identity-risks-from-data-breaches/",
+      "credit": "contributor"
+    },
+    {
+      "publication": "Forbes Business Council",
+      "publisher": "Forbes",
+      "date": "2026-11-05",
+      "title": "Practical Ways To Reduce Year-End Burnout Among Lean Teams",
+      "classification": "Expert panel contribution",
+      "description": "Ashe recommends planning around holiday time off and adjusting deadlines or scope early when a lean team does not have the capacity.",
+      "url": "https://www.forbes.com/councils/forbesbusinesscouncil/2026/11/05/practical-ways-to-reduce-year-end-burnout-among-lean-teams/",
+      "credit": "contributor"
+    }
+  ],
+  "releases": [
+    {
+      "publication": "Lucky Domains",
+      "date": "2026-11-30T20:29:23Z",
+      "title": "Lucky Domains Founder Ken Ashe Publishes First Forbes Business Council Article on Digital Identity",
+      "classification": "Company-issued press release",
+      "description": "Lucky Domains founder examines why businesses need digital spaces they control as social platforms and AI reshape how customers discover companies.",
+      "url": "/news/forbes-business-council-digital-identity/"
+    },
+    {
+      "publication": "Lucky Domains",
+      "date": "2026-06-24T09:00:00-04:00",
+      "title": "Lucky Domains Launches Redesigned Website for Premium Domain Acquisition and SEO",
+      "classification": "Company-issued press release",
+      "description": "LuckyDomains.io positions the company as a focused partner for businesses that need a better domain name and durable search visibility.",
+      "url": "/news/website-relaunch/"
+    }
+  ],
+  "profiles": {
+    "council": "https://councils.forbes.com/profile/Ken-Ashe-Founder-Lucky-Domains/f9cc3b77-a7e7-4319-8314-a706bcaf85e8",
+    "author": "https://www.forbes.com/councils/forbesbusinesscouncil/people/kenashe/"
+  }
+}
