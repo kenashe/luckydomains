@@ -34,7 +34,8 @@ PAGES = ["/", "/services/", "/services/website-design/", "/services/seo/",
          "/services/ai-visibility/", "/services/entity-seo/",
          "/services/domain-acquisition/", "/how-we-buy-domains/",
          "/tools/digital-presence-check/", "/about/", "/founder/ken-ashe/",
-         "/insights/", "/contact/", "/news/", "/news/website-relaunch/", "/404.html"]
+         "/insights/", "/contact/", "/news/", "/news/website-relaunch/",
+         "/news/forbes-business-council-digital-identity/", "/404.html"]
 # Published Insights articles are read from the live sitemap and checked as well.
 LEGACY_STUBS = {"/services.html": "/services/", "/about.html": "/about/", "/contact.html": "/contact/",
                 "/how-we-buy-domains.html": "/how-we-buy-domains/",
@@ -51,6 +52,7 @@ CONTENT_MARKERS = {
     "/founder/ken-ashe/": "Ken Ashe",
     "/contact/": "info@luckydomains.io",
     "/news/website-relaunch/": "Lucky Domains",
+    "/news/forbes-business-council-digital-identity/": "First Forbes Business Council Article on Digital Identity",
 }
 
 CTX = ssl.create_default_context()
