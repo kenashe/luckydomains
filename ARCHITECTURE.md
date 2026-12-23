@@ -133,6 +133,7 @@ Since Pages cannot issue redirects, duplicates are consolidated with:
 | `how-we-buy-domains/index.html` | `/how-we-buy-domains/` | The acquisition process |
 | `tools/digital-presence-check/index.html` | `/tools/digital-presence-check/` | Free self-check, browser only |
 | `about/index.html` | `/about/` | Company story, values, how we work |
+| `company-history/index.html` | `/company-history/` | Evergreen founder account, with `AboutPage` and `BreadcrumbList` data |
 | `founder/ken-ashe/index.html` | `/founder/ken-ashe/` | Founder profile, `ProfilePage` and the shared `Person` node |
 | `insights/index.html` | `/insights/` | Article library. Its cards are maintained by `scripts/articles.py` |
 | `insights/<slug>/index.html` | `/insights/<slug>/` | One article each, `Article` schema |

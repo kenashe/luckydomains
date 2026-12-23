@@ -51,6 +51,7 @@ PAGES = {
     "tools/digital-presence-check/index.html": DOMAIN + "/tools/digital-presence-check/",
     "insights/index.html": DOMAIN + "/insights/",
     "about/index.html": DOMAIN + "/about/",
+    "company-history/index.html": DOMAIN + "/company-history/",
     "contact/index.html": DOMAIN + "/contact/",
     "how-we-buy-domains/index.html": DOMAIN + "/how-we-buy-domains/",
     "news/index.html": DOMAIN + "/news/",
@@ -92,6 +93,7 @@ FORBIDDEN_LINKS = [
     'href="/how-we-buy-domains"', 'href="/news/website-relaunch"', 'href="/news"',
     'href="/services/entity-seo"', 'href="/services/entity-seo.html"',
     'href="/founder/ken-ashe"', 'href="/founder/ken-ashe.html"',
+    'href="/company-history"', 'href="/company-history/index.html"',
     'href="/founder/ken-ashe/index.html"', 'href="/services/index.html"',
     'href="/about/index.html"', 'href="/contact/index.html"',
     # Pages added with the November 2026 redesign (DECISIONS D12).
@@ -147,6 +149,7 @@ ALL_HTML = html_files()
 print("1. Required files exist")
 for f in ["index.html", "services/index.html", "about/index.html", "contact/index.html",
           "404.html", "how-we-buy-domains/index.html", "founder/ken-ashe/index.html",
+          "company-history/index.html",
           "news/website-relaunch/index.html", "css/styles.css", "js/main.js",
           "services/website-design/index.html", "services/seo/index.html",
           "services/ai-visibility/index.html", "services/entity-seo/index.html",
@@ -224,7 +227,7 @@ for page in list(PAGES) + UNLISTED:
     check("<title>" in body, "no title tag", page)
     check('<html lang="en">' in body, "missing lang attribute", page)
     check('name="viewport"' in body, "no viewport meta", page)
-    check("<h1" in body, "no h1", page)
+    check(len(re.findall(r"<h1\b", body, re.I)) == 1, "expected one h1", page)
     if page in PAGES:
         check('name="description"' in body, "no meta description", page)
         check('property="og:title"' in body, "no og:title", page)
@@ -367,6 +370,7 @@ def nodes(obj):
 
 
 org_topics, org_addresses, people = set(), set(), set()
+org_dated_pages = set()
 for page in list(PAGES) + ["insights/%s/index.html" % a for a in ARTICLES]:
     for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', read(page), re.S):
         try:
@@ -376,6 +380,9 @@ for page in list(PAGES) + ["insights/%s/index.html" % a for a in ARTICLES]:
         for n in nodes(data):
             if n.get("@id") == ORG_ID:
                 check(n.get("name", "Lucky Domains") == "Lucky Domains", "the Organization is renamed in %s" % page)
+                if "foundingDate" in n:
+                    org_dated_pages.add(page)
+                    check(n["foundingDate"] == "2023-09", "use month precision for LLC formation", page)
                 if "description" in n:
                     check(n["description"] == ORG_DESCRIPTION, "the Organization description differs in %s" % page,
                           n["description"][:80])
@@ -519,6 +526,33 @@ for target in re.findall(r'<a href="(/assets/[^"]+)" download>', newsroom):
 check(len(re.findall(r'<a href="/assets/[^"]+" download>', newsroom)) >= 4, "missing media downloads")
 for page in ("index.html", "about/index.html", "founder/ken-ashe/index.html"):
     check('href="/news/"' in read(page).split("</main>")[0], "missing contextual newsroom link", page)
+
+# ---------------------------------------------------------------------------
+print("19. Company history and timeline")
+check(org_dated_pages == {"index.html", "about/index.html", "contact/index.html",
+                          "founder/ken-ashe/index.html", "news/website-relaunch/index.html"},
+      "full company records must agree on the LLC formation month")
+history = read("company-history/index.html")
+history_url = PAGES["company-history/index.html"]
+for path in ("index.html", "about/index.html", "founder/ken-ashe/index.html", "news/index.html"):
+    check('href="/company-history/"' in read(path).split("<main", 1)[1].split("</main>")[0],
+          "missing contextual company history link", path)
+for marker in ("head-common", "header", "footer"):
+    check('/company-history/' not in block(history, marker), "history link leaked into shared chrome", marker)
+check('href="/contact/">Talk to me about your project</a>' in history, "missing history contact CTA")
+check('property="og:url" content="%s"' % history_url in history, "wrong history share URL")
+history_nodes = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', history, re.S)[1])["@graph"]
+history_page = next(n for n in history_nodes if n["@type"] == "AboutPage")
+check(history_page["mainEntity"] == {"@id": ORG_ID} and
+      history_page["author"] == {"@id": "https://kenashe.ai/#ken-ashe"},
+      "history must reference the existing company and founder entities")
+crumbs = next(n for n in history_nodes if n["@type"] == "BreadcrumbList")
+check([n["item"] for n in crumbs["itemListElement"]] == [DOMAIN + "/", DOMAIN + "/about/", history_url],
+      "history breadcrumb URLs must be canonical")
+release = read("news/forbes-business-council-digital-identity/index.html")
+check(re.search(r'</article>\s*<aside[^>]+aria-label="Clarification".*?<time datetime="\d{4}-\d{2}-\d{2}".*?'
+                r'full time in February 2026.*?href="/company-history/".*?</aside>', release, re.S) is not None,
+      "the clarification must be dated, linked and separate from the original release")
 
 # ---------------------------------------------------------------------------
 print("\n" + "=" * 62)

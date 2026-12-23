@@ -33,7 +33,7 @@ APEX = "luckydomains.io"
 PAGES = ["/", "/services/", "/services/website-design/", "/services/seo/",
          "/services/ai-visibility/", "/services/entity-seo/",
          "/services/domain-acquisition/", "/how-we-buy-domains/",
-         "/tools/digital-presence-check/", "/about/", "/founder/ken-ashe/",
+         "/tools/digital-presence-check/", "/about/", "/company-history/", "/founder/ken-ashe/",
          "/insights/", "/contact/", "/news/", "/news/website-relaunch/",
          "/news/forbes-business-council-digital-identity/", "/404.html"]
 # Published Insights articles are read from the live sitemap and checked as well.
@@ -48,7 +48,8 @@ CONTENT_MARKERS = {
     "/services/": "Five services. One digital presence.",
     "/tools/digital-presence-check/": "This is a preliminary self-check, not a technical audit.",
     "/insights/": "Insights",
-    "/about/": "Domains were the beginning. Not the boundary.",
+    "/about/": "How Lucky Domains began",
+    "/company-history/": "How Lucky Domains got started",
     "/founder/ken-ashe/": "Ken Ashe",
     "/contact/": "info@luckydomains.io",
     "/news/website-relaunch/": "Lucky Domains",
@@ -198,7 +199,9 @@ else:
             bad("%s has no canonical tag" % path)
             continue
         canon = m.group(1)
-        if canon not in locs:
+        if canon != SITE + path:
+            bad("%s serves the wrong canonical: %s" % (path, canon))
+        elif canon not in locs:
             bad("%s canonical %s is not in the sitemap" % (path, canon))
         else:
             ok("%s canonical matches sitemap" % path)
