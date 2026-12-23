@@ -49,10 +49,10 @@ website ownership, domain ownership, technical SEO, useful content, entity
 clarity, or credible third party references.
 
 The framework that ties the services together is **Domain, Website, Search,
-Entity, AI**, and the company story is **"Domains were the beginning. Not the
-boundary."** The original site described the work as the name, the site, and
-the rankings. The current site keeps that order and adds the two layers that
-now shape how a business is understood.
+Entity, AI**. These are layers of a digital presence, not milestones in the
+history of Lucky Domains. [Company History](/company-history/) records the
+LLC formation and domain registration in September 2023, the start of client
+work in 2025, and the transition to full-time operation in February 2026.
 
 Lucky Domains is **not** a venture studio, an AI agent company, a crypto
 company, a technology lab, or a personal project portfolio. It does not sell AI
@@ -61,10 +61,8 @@ monthly retainers. The founder's AI experiments support the company's expertise
 where they are relevant. They are not the commercial offering.
 
 **Founder:** Ken Ashe, CPA, PMP. Roughly two decades in accounting, financial
-reporting, and project, product, and program leadership, and about 20 years
-working with HTML, CSS, websites, and WordPress. More recently he has used
-AI-assisted development to build websites and applications. Do not describe
-this as 20 years of professional software engineering.
+reporting, and project, product, and program leadership. Ken uses AI to help
+him research, build, and test websites, and reviews the work himself.
 
 **Two sites, two jobs.** LuckyDomains.io is the commercial business. KenAshe.ai
 is Ken's personal creator brand: AI application builds, experiments, writing,
